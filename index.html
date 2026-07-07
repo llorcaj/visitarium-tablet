@@ -3,37 +3,54 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Visitarium QR</title>
+  <title>Visitarium Tablet v4</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-  <main class="screen">
-    <section class="card">
-      <div class="logo">VISITARIUM</div>
-      <h1 id="title">Lector QR</h1>
-      <p id="subtitle">Selecciona idioma y escanea el QR de la sala.</p>
-      <div class="language-row" id="languageRow"></div>
-      <button id="scanButton" class="main-button">Escanear QR</button>
-      <button id="stopButton" class="secondary-button hidden">Detener cámara</button>
-      <div id="reader" class="reader hidden"></div>
-      <div id="debugBox" class="debug-box hidden">
-        <p><strong>QR detectado:</strong></p><code id="detectedValue"></code>
-        <p><strong>URL de destino:</strong></p><code id="destinationValue"></code>
-      </div>
-      <p id="status" class="status"></p>
-      <details class="manual">
-        <summary id="manualSummary">Introducir código o URL manualmente</summary>
-        <div class="manual-row">
-          <input id="manualInput" type="text" placeholder="Pega aquí una URL o código QR">
-          <button id="manualButton">Abrir</button>
+  <div class="app">
+    <header class="toolbar">
+      <div class="brand">VISITARIUM</div>
+      <button id="scanBtn">Escanear QR</button>
+      <button id="homeBtn">Inicio</button>
+      <select id="languageSelect">
+        <option value="es">ES</option>
+        <option value="en">EN</option>
+        <option value="fr">FR</option>
+        <option value="de">DE</option>
+        <option value="it">IT</option>
+      </select>
+    </header>
+
+    <section id="scannerPanel" class="scanner-panel hidden">
+      <div class="scanner-card">
+        <h1 id="scannerTitle">Escanea el QR</h1>
+        <p id="scannerText">Apunta la cámara al QR de la sala.</p>
+        <div id="reader" class="reader"></div>
+        <div class="scanner-actions">
+          <button id="startCameraBtn">Activar cámara</button>
+          <button id="closeScannerBtn">Cerrar</button>
         </div>
-      </details>
-      <div class="bottom-actions">
-        <button id="homeButton">Inicio ruta</button>
-        <button id="restartButton">Reiniciar</button>
+        <details class="manual">
+          <summary>Introducir URL manualmente</summary>
+          <div class="manual-row">
+            <input id="manualInput" placeholder="Pega aquí una URL de Acai">
+            <button id="manualOpenBtn">Abrir</button>
+          </div>
+        </details>
+        <p id="status"></p>
+        <div id="debugBox" class="debug hidden"><strong>Destino:</strong><code id="debugDestination"></code></div>
       </div>
     </section>
-  </main>
+
+    <main class="content">
+      <iframe id="acaiFrame" src="about:blank" title="Contenido Visitarium" allow="camera; microphone; fullscreen; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+      <div id="iframeFallback" class="fallback hidden">
+        <h1>Acai no se ha podido cargar dentro de Visitarium Tablet</h1>
+        <p>Si ves este mensaje tras unos segundos, probablemente Acai bloquea la carga en iframe.</p>
+        <button id="openExternalBtn">Abrir contenido en pestaña actual</button>
+      </div>
+    </main>
+  </div>
   <script src="./config.js"></script>
   <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
   <script src="./app.js"></script>

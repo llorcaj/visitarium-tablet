@@ -1,23 +1,12 @@
-# Visitarium QR Reader v3
+# Visitarium Tablet v4 - prueba iframe
 
-Esta versión reconoce automáticamente URLs reales de Acai, con o sin `http`, y las transforma al idioma seleccionado.
+Esta versión comprueba si Acai permite cargarse dentro de nuestra app mediante iframe.
 
-Ejemplos admitidos:
+Si funciona, podrás mantener una barra superior fija con:
+- Escanear QR
+- Inicio
+- Selector de idioma
 
-- `http://visitarium.plandeweb.com/sala-1/?qr=true&listado=1#Bienvenida`
-- `visitarium.plandeweb.com/sala-2/?qr=true&listado=1#EL ZOCO`
-- `visitarium.plandeweb.com/centro-visitarium-sala-3/?qr=true&listado=1#Funduq`
+Y el contenido de Acai se cargará debajo sin salir de Visitarium Tablet.
 
-En inglés añade `/en/`; en francés `/fr/`; en alemán `/de/`; en italiano `/it/`; en español no añade prefijo.
-
-## Actualizar en GitHub
-
-Sube y reemplaza estos archivos en tu repositorio:
-
-- `index.html`
-- `style.css`
-- `app.js`
-- `config.js`
-- `README.md`
-
-Después pulsa `Commit changes` y espera 1-3 minutos.
+Si ves pantalla en blanco, error, login roto o el mensaje de fallback, probablemente Acai bloquea iframe o cookies de terceros.
