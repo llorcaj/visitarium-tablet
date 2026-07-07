@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Visitarium QR</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main class="screen">
+    <section class="card">
+      <div class="logo">VISITARIUM</div>
+      <h1 id="title">Lector QR</h1>
+      <p id="subtitle">Selecciona idioma y escanea el QR de la sala.</p>
+
+      <div class="language-row" id="languageRow"></div>
+
+      <button id="scanButton" class="main-button">Escanear QR</button>
+      <button id="stopButton" class="secondary-button hidden">Detener cámara</button>
+
+      <div id="reader" class="reader hidden"></div>
+
+      <p id="status" class="status"></p>
+
+      <details class="manual">
+        <summary>Introducir código manualmente</summary>
+        <div class="manual-row">
+          <input id="manualInput" type="text" placeholder="Ej.: SALA_01">
+          <button id="manualButton">Abrir</button>
+        </div>
+      </details>
+
+      <div class="bottom-actions">
+        <button id="homeButton">Inicio ruta</button>
+        <button id="reloadButton">Reiniciar</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="./config.js"></script>
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
